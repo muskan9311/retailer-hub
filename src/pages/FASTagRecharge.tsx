@@ -17,12 +17,12 @@ import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const banks = [
-  { id: "icici", name: "ICICI Bank FASTag", logo: "🏦" },
-  { id: "hdfc", name: "HDFC Bank FASTag", logo: "🏛️" },
-  { id: "sbi", name: "SBI FASTag", logo: "🔵" },
-  { id: "axis", name: "Axis Bank FASTag", logo: "🟣" },
-  { id: "paytm", name: "Paytm FASTag", logo: "💳" },
-  { id: "airtel", name: "Airtel Payments FASTag", logo: "🔴" },
+  { id: "icici", name: "ICICI Bank FASTag", color: "bg-[#F58220]", textColor: "text-white", initial: "ICICI" },
+  { id: "hdfc", name: "HDFC Bank FASTag", color: "bg-[#004C8F]", textColor: "text-white", initial: "HDFC" },
+  { id: "sbi", name: "SBI FASTag", color: "bg-[#22409A]", textColor: "text-white", initial: "SBI" },
+  { id: "axis", name: "Axis Bank FASTag", color: "bg-[#97144D]", textColor: "text-white", initial: "Axis" },
+  { id: "paytm", name: "Paytm FASTag", color: "bg-[#00BAF2]", textColor: "text-white", initial: "Paytm" },
+  { id: "airtel", name: "Airtel Payments FASTag", color: "bg-[#E40000]", textColor: "text-white", initial: "A" },
 ];
 
 const quickAmounts = [200, 500, 1000, 2000, 3000, 5000];
@@ -308,8 +308,14 @@ export default function FASTagRecharge() {
                               : "border-border hover:border-accent/50"
                           )}
                         >
-                          <span className="text-2xl">{bank.logo}</span>
-                          <p className="text-xs font-medium mt-1 truncate">{bank.name.split(" ")[0]}</p>
+                          <div className={cn(
+                            "w-10 h-10 rounded-lg flex items-center justify-center mx-auto font-bold text-[9px]",
+                            bank.color,
+                            bank.textColor
+                          )}>
+                            {bank.initial}
+                          </div>
+                          <p className="text-xs font-medium mt-2 truncate">{bank.name.split(" ")[0]}</p>
                         </button>
                       ))}
                     </div>

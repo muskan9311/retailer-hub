@@ -39,6 +39,7 @@ export function WalletWidget({
         icon={Wallet}
         variant="primary"
         actions={mainWalletActions}
+        href="/wallet"
       />
 
       {/* AEPS Wallet */}
@@ -47,6 +48,7 @@ export function WalletWidget({
         balance={aepsBalance}
         variant="accent"
         actions={aepsActions}
+        href="/wallet"
       />
 
       {/* Refresh Button */}

@@ -17,10 +17,10 @@ import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const operators = [
-  { id: "jio", name: "Jio Postpaid", logo: "🔵" },
-  { id: "airtel", name: "Airtel Postpaid", logo: "🔴" },
-  { id: "vi", name: "Vi Postpaid", logo: "🟣" },
-  { id: "bsnl", name: "BSNL Postpaid", logo: "🟢" },
+  { id: "jio", name: "Jio Postpaid", color: "bg-[#0A2885]", textColor: "text-white", initial: "Jio" },
+  { id: "airtel", name: "Airtel Postpaid", color: "bg-[#E40000]", textColor: "text-white", initial: "A" },
+  { id: "vi", name: "Vi Postpaid", color: "bg-gradient-to-r from-[#FFD700] to-[#E60012]", textColor: "text-white", initial: "Vi" },
+  { id: "bsnl", name: "BSNL Postpaid", color: "bg-[#00843D]", textColor: "text-white", initial: "B" },
 ];
 
 interface BillDetails {
@@ -239,8 +239,14 @@ export default function MobilePostpaid() {
                               : "border-border hover:border-accent/50"
                           )}
                         >
-                          <span className="text-2xl">{op.logo}</span>
-                          <p className="text-xs font-medium mt-1">{op.name.split(" ")[0]}</p>
+                          <div className={cn(
+                            "w-10 h-10 rounded-lg flex items-center justify-center mx-auto font-bold text-sm",
+                            op.color,
+                            op.textColor
+                          )}>
+                            {op.initial}
+                          </div>
+                          <p className="text-xs font-medium mt-2">{op.name.split(" ")[0]}</p>
                         </button>
                       ))}
                     </div>

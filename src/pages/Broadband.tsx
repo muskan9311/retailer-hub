@@ -30,12 +30,12 @@ const serviceTypes = [
 ];
 
 const providers = [
-  { id: "jio-fiber", name: "Jio Fiber", logo: "🔵" },
-  { id: "airtel-xstream", name: "Airtel Xstream", logo: "🔴" },
-  { id: "bsnl", name: "BSNL Broadband", logo: "🟢" },
-  { id: "act", name: "ACT Fibernet", logo: "🟠" },
-  { id: "tata-play", name: "Tata Play Fiber", logo: "🟣" },
-  { id: "hathway", name: "Hathway", logo: "⚫" },
+  { id: "jio-fiber", name: "Jio Fiber", color: "bg-[#0A2885]", textColor: "text-white", initial: "Jio" },
+  { id: "airtel-xstream", name: "Airtel Xstream", color: "bg-[#E40000]", textColor: "text-white", initial: "A" },
+  { id: "bsnl", name: "BSNL Broadband", color: "bg-[#00843D]", textColor: "text-white", initial: "B" },
+  { id: "act", name: "ACT Fibernet", color: "bg-[#E31E25]", textColor: "text-white", initial: "ACT" },
+  { id: "tata-play", name: "Tata Play Fiber", color: "bg-[#6B3FA0]", textColor: "text-white", initial: "TP" },
+  { id: "hathway", name: "Hathway", color: "bg-[#231F20]", textColor: "text-white", initial: "H" },
 ];
 
 interface BillDetails {
@@ -286,7 +286,13 @@ export default function Broadband() {
                         {providers.map((provider) => (
                           <SelectItem key={provider.id} value={provider.id}>
                             <span className="flex items-center gap-2">
-                              <span>{provider.logo}</span>
+                              <span className={cn(
+                                "w-6 h-6 rounded flex items-center justify-center text-[10px] font-bold",
+                                provider.color,
+                                provider.textColor
+                              )}>
+                                {provider.initial}
+                              </span>
                               <span>{provider.name}</span>
                             </span>
                           </SelectItem>

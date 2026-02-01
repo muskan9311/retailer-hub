@@ -20,11 +20,11 @@ import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const operators = [
-  { id: "tataplay", name: "Tata Play", logo: "📺", color: "bg-purple-500" },
-  { id: "airtel", name: "Airtel Digital TV", logo: "🔴", color: "bg-red-500" },
-  { id: "dishtv", name: "Dish TV", logo: "📡", color: "bg-orange-500" },
-  { id: "d2h", name: "Videocon d2h", logo: "📻", color: "bg-blue-500" },
-  { id: "sundirect", name: "Sun Direct", logo: "☀️", color: "bg-yellow-500" },
+  { id: "tataplay", name: "Tata Play", color: "bg-[#6B3FA0]", textColor: "text-white", initial: "TP" },
+  { id: "airtel", name: "Airtel Digital TV", color: "bg-[#E40000]", textColor: "text-white", initial: "A" },
+  { id: "dishtv", name: "Dish TV", color: "bg-[#F15A22]", textColor: "text-white", initial: "D" },
+  { id: "d2h", name: "Videocon d2h", color: "bg-[#0066B3]", textColor: "text-white", initial: "d2h" },
+  { id: "sundirect", name: "Sun Direct", color: "bg-[#FFB800]", textColor: "text-black", initial: "SD" },
 ];
 
 const quickAmounts = [149, 199, 299, 349, 449, 599];
@@ -352,8 +352,14 @@ export default function DTHRecharge() {
                               : "border-border hover:border-accent/50"
                           )}
                         >
-                          <span className="text-2xl">{op.logo}</span>
-                          <p className="text-xs font-medium mt-1 truncate">{op.name.split(" ")[0]}</p>
+                          <div className={cn(
+                            "w-10 h-10 rounded-lg flex items-center justify-center mx-auto font-bold text-xs",
+                            op.color,
+                            op.textColor
+                          )}>
+                            {op.initial}
+                          </div>
+                          <p className="text-xs font-medium mt-2 truncate">{op.name.split(" ")[0]}</p>
                         </button>
                       ))}
                     </div>

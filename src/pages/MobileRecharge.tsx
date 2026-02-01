@@ -17,10 +17,10 @@ import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 const operators = [
-  { id: "jio", name: "Jio", logo: "🔵" },
-  { id: "airtel", name: "Airtel", logo: "🔴" },
-  { id: "vi", name: "Vi", logo: "🟣" },
-  { id: "bsnl", name: "BSNL", logo: "🟢" },
+  { id: "jio", name: "Jio", color: "bg-[#0A2885]", textColor: "text-white", initial: "Jio" },
+  { id: "airtel", name: "Airtel", color: "bg-[#E40000]", textColor: "text-white", initial: "A" },
+  { id: "vi", name: "Vi", color: "bg-gradient-to-r from-[#FFD700] to-[#E60012]", textColor: "text-white", initial: "Vi" },
+  { id: "bsnl", name: "BSNL", color: "bg-[#00843D]", textColor: "text-white", initial: "B" },
 ];
 
 const quickAmounts = [99, 149, 199, 299, 399, 599];
@@ -182,8 +182,14 @@ export default function MobileRecharge() {
                         className="text-lg h-12 pr-20"
                       />
                       {detectedOperator && mobileNumber.length >= 4 && (
-                        <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1">
-                          <span>{detectedOperator.logo}</span>
+                        <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-2">
+                          <div className={cn(
+                            "w-6 h-6 rounded flex items-center justify-center text-[10px] font-bold",
+                            detectedOperator.color,
+                            detectedOperator.textColor
+                          )}>
+                            {detectedOperator.initial}
+                          </div>
                           <span className="text-sm font-medium">{detectedOperator.name}</span>
                         </div>
                       )}
@@ -211,8 +217,14 @@ export default function MobileRecharge() {
                                 : "border-border hover:border-accent/50"
                             )}
                           >
-                            <span className="text-2xl">{op.logo}</span>
-                            <p className="text-xs font-medium mt-1">{op.name}</p>
+                            <div className={cn(
+                              "w-10 h-10 rounded-lg flex items-center justify-center mx-auto font-bold text-sm",
+                              op.color,
+                              op.textColor
+                            )}>
+                              {op.initial}
+                            </div>
+                            <p className="text-xs font-medium mt-2">{op.name}</p>
                           </button>
                         ))}
                       </div>

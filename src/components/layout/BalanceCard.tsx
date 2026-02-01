@@ -1,4 +1,5 @@
 import { LucideIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 interface BalanceAction {
@@ -14,6 +15,7 @@ interface BalanceCardProps {
   variant?: "primary" | "accent";
   actions?: BalanceAction[];
   className?: string;
+  href?: string;
 }
 
 const formatCurrency = (amount: number) => {
@@ -31,6 +33,7 @@ export function BalanceCard({
   variant = "primary",
   actions,
   className,
+  href,
 }: BalanceCardProps) {
   const variantStyles = {
     primary: {
@@ -47,14 +50,8 @@ export function BalanceCard({
 
   const styles = variantStyles[variant];
 
-  return (
-    <div
-      className={cn(
-        "flex items-center gap-3 rounded-xl px-4 py-2.5 shadow-wallet",
-        styles.container,
-        className
-      )}
-    >
+  const content = (
+    <>
       {Icon && (
         <div className={cn("p-1.5 rounded-lg", styles.iconBg)}>
           <Icon className="w-4 h-4" />
@@ -71,7 +68,11 @@ export function BalanceCard({
           {actions.map((action, index) => (
             <button
               key={index}
-              onClick={action.onClick}
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                action.onClick?.();
+              }}
               className={cn("p-1 rounded transition-colors", styles.actionHover)}
               title={action.title}
             >
@@ -80,6 +81,23 @@ export function BalanceCard({
           ))}
         </div>
       )}
-    </div>
+    </>
   );
+
+  const baseClasses = cn(
+    "flex items-center gap-3 rounded-xl px-4 py-2.5 shadow-wallet",
+    styles.container,
+    href && "cursor-pointer hover:opacity-90 transition-opacity",
+    className
+  );
+
+  if (href) {
+    return (
+      <Link to={href} className={baseClasses}>
+        {content}
+      </Link>
+    );
+  }
+
+  return <div className={baseClasses}>{content}</div>;
 }

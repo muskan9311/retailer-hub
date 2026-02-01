@@ -1,4 +1,5 @@
 import { Search, Bell, Menu } from "lucide-react";
+import { Link } from "react-router-dom";
 import { WalletWidget } from "./WalletWidget";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -45,17 +46,19 @@ export function Header({ onMenuClick }: HeaderProps) {
         </div>
 
         {/* Mobile Wallet Summary */}
-        <div className="lg:hidden flex items-center gap-2">
+        <Link to="/wallet" className="lg:hidden flex items-center gap-2 hover:opacity-80 transition-opacity">
           <div className="text-right">
             <p className="text-[10px] text-muted-foreground uppercase">Balance</p>
             <p className="text-sm font-bold text-primary">₹45,230</p>
           </div>
-        </div>
+        </Link>
 
         {/* Notifications */}
-        <Button variant="ghost" size="icon" className="relative">
-          <Bell className="w-5 h-5" />
-          <span className="absolute top-1 right-1 w-2 h-2 bg-destructive rounded-full" />
+        <Button variant="ghost" size="icon" className="relative" asChild>
+          <Link to="/notifications">
+            <Bell className="w-5 h-5" />
+            <span className="absolute top-1 right-1 w-2 h-2 bg-destructive rounded-full" />
+          </Link>
         </Button>
       </div>
 
