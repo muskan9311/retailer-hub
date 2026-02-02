@@ -13,7 +13,6 @@ import {
   Plus,
   User,
   Building2,
-  CreditCard,
   AlertCircle,
   Search,
 } from "lucide-react";
@@ -197,107 +196,107 @@ export default function MoneyTransfer() {
 
   return (
     <MainLayout>
-      <div className="max-w-4xl mx-auto">
+      <div className="w-full max-w-4xl mx-auto space-y-4 sm:space-y-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
+        <nav className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-muted-foreground">
           <Link to="/" className="hover:text-foreground">Home</Link>
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
           <Link to="/services" className="hover:text-foreground">Services</Link>
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
           <span className="text-foreground">Money Transfer</span>
         </nav>
 
         {step === "success" ? (
-          <div className="bg-card rounded-2xl border border-border p-8 text-center animate-fade-in">
-            <div className="w-20 h-20 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <CheckCircle2 className="w-10 h-10 text-success" />
+          <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-8 text-center animate-fade-in">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+              <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10 text-success" />
             </div>
-            <h2 className="text-2xl font-bold text-foreground mb-2">Transfer Successful!</h2>
-            <p className="text-muted-foreground mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-2">Transfer Successful!</h2>
+            <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6">
               ₹{finalAmount.toLocaleString()} sent to {selectedBeneficiary?.name}
             </p>
 
-            <div className="bg-muted/50 rounded-xl p-4 mb-6 max-w-sm mx-auto">
-              <div className="flex justify-between text-sm mb-2">
+            <div className="bg-muted/50 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6 max-w-sm mx-auto">
+              <div className="flex justify-between text-xs sm:text-sm mb-2">
                 <span className="text-muted-foreground">Transaction ID</span>
                 <span className="font-mono font-medium">DMT{Date.now().toString().slice(-8)}</span>
               </div>
-              <div className="flex justify-between text-sm mb-2">
+              <div className="flex justify-between text-xs sm:text-sm mb-2">
                 <span className="text-muted-foreground">UTR Number</span>
-                <span className="font-mono font-medium">{Math.floor(Math.random() * 900000000000) + 100000000000}</span>
+                <span className="font-mono font-medium text-[10px] sm:text-sm">{Math.floor(Math.random() * 900000000000) + 100000000000}</span>
               </div>
-              <div className="flex justify-between text-sm mb-2">
+              <div className="flex justify-between text-xs sm:text-sm mb-2">
                 <span className="text-muted-foreground">Transfer Mode</span>
-                <Badge variant="secondary">{transferMode}</Badge>
+                <Badge variant="secondary" className="text-[10px] sm:text-xs">{transferMode}</Badge>
               </div>
-              <div className="flex justify-between text-sm mb-2">
+              <div className="flex justify-between text-xs sm:text-sm mb-2">
                 <span className="text-muted-foreground">Beneficiary A/C</span>
                 <span className="font-mono font-medium">
                   ****{selectedBeneficiary?.accountNumber.slice(-4)}
                 </span>
               </div>
-              <div className="flex justify-between text-sm mb-2">
+              <div className="flex justify-between text-xs sm:text-sm mb-2">
                 <span className="text-muted-foreground">Commission Earned</span>
                 <span className="text-success font-medium">+₹{getCommission().toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-sm">
+              <div className="flex justify-between text-xs sm:text-sm">
                 <span className="text-muted-foreground">New Wallet Balance</span>
                 <span className="font-medium">₹44,680</span>
               </div>
             </div>
 
-            <div className="flex justify-center gap-3">
-              <Button variant="outline" onClick={handleReset}>
+            <div className="flex justify-center gap-2 sm:gap-3">
+              <Button variant="outline" size="sm" className="h-9 sm:h-10 text-xs sm:text-sm" onClick={handleReset}>
                 New Transfer
               </Button>
-              <Button className="bg-accent hover:bg-accent/90">
+              <Button size="sm" className="h-9 sm:h-10 text-xs sm:text-sm bg-accent hover:bg-accent/90">
                 Print Receipt
               </Button>
             </div>
           </div>
         ) : step === "processing" ? (
-          <div className="bg-card rounded-2xl border border-border p-8 text-center animate-fade-in">
-            <Loader2 className="w-16 h-16 text-accent mx-auto mb-6 animate-spin" />
-            <h2 className="text-xl font-bold text-foreground mb-2">Processing Transfer</h2>
-            <p className="text-muted-foreground">Initiating {transferMode} transfer to {selectedBeneficiary?.bankName}...</p>
+          <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-8 text-center animate-fade-in">
+            <Loader2 className="w-12 h-12 sm:w-16 sm:h-16 text-accent mx-auto mb-4 sm:mb-6 animate-spin" />
+            <h2 className="text-lg sm:text-xl font-bold text-foreground mb-2">Processing Transfer</h2>
+            <p className="text-sm sm:text-base text-muted-foreground">Initiating {transferMode} transfer to {selectedBeneficiary?.bankName}...</p>
           </div>
         ) : (
-          <div className="grid lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6">
             {/* Form Section */}
-            <div className="lg:col-span-3 bg-card rounded-2xl border border-border p-6">
-              <div className="flex items-center gap-3 mb-6">
+            <div className="lg:col-span-3 bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-6">
+              <div className="flex items-center gap-3 mb-4 sm:mb-6">
                 <div className="p-2 bg-accent/10 rounded-xl">
-                  <Send className="w-6 h-6 text-accent" />
+                  <Send className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
                 </div>
                 <div>
-                  <h1 className="text-xl font-bold text-foreground">Money Transfer</h1>
-                  <p className="text-sm text-muted-foreground">Domestic Money Transfer (DMT)</p>
+                  <h1 className="text-lg sm:text-xl font-bold text-foreground">Money Transfer</h1>
+                  <p className="text-xs sm:text-sm text-muted-foreground">Domestic Money Transfer (DMT)</p>
                 </div>
               </div>
 
               {/* Step Indicator */}
-              <div className="flex items-center gap-2 mb-6">
+              <div className="flex items-center gap-1 sm:gap-2 mb-4 sm:mb-6 overflow-x-auto">
                 {["Sender", "Beneficiary", "Amount", "Confirm"].map((label, index) => {
                   const stepIndex = ["sender", "beneficiary", "amount", "confirm"].indexOf(step);
                   const isActive = index <= stepIndex;
                   const isCurrent = index === stepIndex;
                   return (
-                    <div key={label} className="flex items-center gap-2">
+                    <div key={label} className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
                       <div
                         className={cn(
-                          "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors",
+                          "w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-medium transition-colors",
                           isActive
                             ? "bg-accent text-accent-foreground"
                             : "bg-muted text-muted-foreground",
-                          isCurrent && "ring-2 ring-accent ring-offset-2"
+                          isCurrent && "ring-2 ring-accent ring-offset-1 sm:ring-offset-2"
                         )}
                       >
                         {index + 1}
                       </div>
-                      <span className={cn("text-sm hidden sm:block", isActive ? "text-foreground" : "text-muted-foreground")}>
+                      <span className={cn("text-xs sm:text-sm hidden sm:block", isActive ? "text-foreground" : "text-muted-foreground")}>
                         {label}
                       </span>
-                      {index < 3 && <ChevronRight className="w-4 h-4 text-muted-foreground" />}
+                      {index < 3 && <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4 text-muted-foreground" />}
                     </div>
                   );
                 })}
@@ -305,34 +304,34 @@ export default function MoneyTransfer() {
 
               {/* Step: Sender Verification */}
               {step === "sender" && (
-                <div className="space-y-6 animate-fade-in">
+                <div className="space-y-4 sm:space-y-6 animate-fade-in">
                   <div className="space-y-2">
-                    <Label htmlFor="senderMobile">Sender Mobile Number</Label>
+                    <Label htmlFor="senderMobile" className="text-xs sm:text-sm">Sender Mobile Number</Label>
                     <Input
                       id="senderMobile"
                       type="tel"
                       placeholder="Enter 10 digit mobile number"
                       value={senderMobile}
                       onChange={(e) => setSenderMobile(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                      className="text-lg h-12"
+                      className="text-base sm:text-lg h-10 sm:h-12"
                     />
                     {senderMobile.length > 0 && senderMobile.length < 10 && (
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-xs sm:text-sm text-muted-foreground">
                         {10 - senderMobile.length} more digits needed
                       </p>
                     )}
                   </div>
 
                   <Button
-                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-12 text-lg"
+                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-10 sm:h-12 text-sm sm:text-lg"
                     disabled={senderMobile.length !== 10}
                     onClick={handleVerifySender}
                   >
-                    <Search className="w-5 h-5 mr-2" />
+                    <Search className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                     Verify Sender
                   </Button>
 
-                  <div className="p-3 bg-muted/50 rounded-xl text-xs text-muted-foreground flex items-start gap-2">
+                  <div className="p-3 bg-muted/50 rounded-xl text-[10px] sm:text-xs text-muted-foreground flex items-start gap-2">
                     <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
                     <p>
                       Enter the mobile number of the person sending money. If not registered,
@@ -344,30 +343,30 @@ export default function MoneyTransfer() {
 
               {/* Step: Beneficiary Selection */}
               {step === "beneficiary" && (
-                <div className="space-y-4 animate-fade-in">
+                <div className="space-y-3 sm:space-y-4 animate-fade-in">
                   <button
                     onClick={() => {
                       setStep("sender");
                       setSender(null);
                     }}
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+                    className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground hover:text-foreground"
                   >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     Change sender
                   </button>
 
                   {/* Sender Info Card */}
-                  <div className="bg-muted/50 rounded-xl p-4 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
-                        <User className="w-5 h-5 text-accent" />
+                  <div className="bg-muted/50 rounded-xl p-3 sm:p-4 flex items-center justify-between">
+                    <div className="flex items-center gap-2 sm:gap-3">
+                      <div className="w-8 h-8 sm:w-10 sm:h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                        <User className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
                       </div>
                       <div>
-                        <p className="font-medium">{sender?.name}</p>
-                        <p className="text-sm text-muted-foreground">{sender?.mobile}</p>
+                        <p className="font-medium text-sm sm:text-base">{sender?.name}</p>
+                        <p className="text-xs sm:text-sm text-muted-foreground">{sender?.mobile}</p>
                       </div>
                     </div>
-                    <Badge variant={sender?.kycStatus === "full" ? "success" : "warning"}>
+                    <Badge variant={sender?.kycStatus === "full" ? "success" : "warning"} className="text-[10px] sm:text-xs">
                       {sender?.kycStatus === "full" ? "Full KYC" : "Min KYC"}
                     </Badge>
                   </div>
@@ -380,24 +379,24 @@ export default function MoneyTransfer() {
                         placeholder="Search beneficiary..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="pl-10"
+                        className="pl-10 h-9 sm:h-10 text-sm"
                       />
                     </div>
-                    <Button onClick={() => setShowAddBeneficiary(true)}>
-                      <Plus className="w-4 h-4 mr-2" />
-                      Add New
+                    <Button size="sm" className="h-9 sm:h-10 text-xs sm:text-sm" onClick={() => setShowAddBeneficiary(true)}>
+                      <Plus className="w-4 h-4 sm:mr-2" />
+                      <span className="hidden sm:inline">Add New</span>
                     </Button>
                   </div>
 
                   {/* Beneficiary List */}
-                  <div className="space-y-2 max-h-64 overflow-y-auto">
+                  <div className="space-y-2 max-h-52 sm:max-h-64 overflow-y-auto">
                     {filteredBeneficiaries.length === 0 ? (
-                      <div className="text-center py-8 text-muted-foreground">
-                        <Building2 className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                        <p>No beneficiaries found</p>
+                      <div className="text-center py-6 sm:py-8 text-muted-foreground">
+                        <Building2 className="w-10 h-10 sm:w-12 sm:h-12 mx-auto mb-2 opacity-50" />
+                        <p className="text-sm">No beneficiaries found</p>
                         <Button
                           variant="link"
-                          className="text-accent"
+                          className="text-accent text-sm"
                           onClick={() => setShowAddBeneficiary(true)}
                         >
                           Add a new beneficiary
@@ -408,21 +407,21 @@ export default function MoneyTransfer() {
                         <button
                           key={bene.id}
                           onClick={() => handleSelectBeneficiary(bene)}
-                          className="w-full p-4 rounded-xl border border-border hover:border-accent hover:bg-accent/5 transition-all text-left flex items-center justify-between"
+                          className="w-full p-3 sm:p-4 rounded-xl border border-border hover:border-accent hover:bg-accent/5 transition-all text-left flex items-center justify-between"
                         >
-                          <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center">
-                              <User className="w-5 h-5 text-muted-foreground" />
+                          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+                            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-muted rounded-full flex items-center justify-center flex-shrink-0">
+                              <User className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground" />
                             </div>
-                            <div>
-                              <p className="font-medium">{bene.name}</p>
-                              <p className="text-sm text-muted-foreground">
+                            <div className="min-w-0">
+                              <p className="font-medium text-sm sm:text-base truncate">{bene.name}</p>
+                              <p className="text-xs sm:text-sm text-muted-foreground truncate">
                                 {bene.bankName} • ****{bene.accountNumber.slice(-4)}
                               </p>
                             </div>
                           </div>
                           {bene.verified && (
-                            <Badge variant="success" className="text-xs">Verified</Badge>
+                            <Badge variant="success" className="text-[10px] sm:text-xs flex-shrink-0 ml-2">Verified</Badge>
                           )}
                         </button>
                       ))
@@ -433,26 +432,26 @@ export default function MoneyTransfer() {
 
               {/* Step: Amount Entry */}
               {step === "amount" && (
-                <div className="space-y-6 animate-fade-in">
+                <div className="space-y-4 sm:space-y-6 animate-fade-in">
                   <button
                     onClick={() => {
                       setStep("beneficiary");
                       setSelectedBeneficiary(null);
                     }}
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+                    className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground hover:text-foreground"
                   >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     Change beneficiary
                   </button>
 
                   {/* Beneficiary Card */}
-                  <div className="bg-muted/50 rounded-xl p-4 flex items-center gap-3">
-                    <div className="w-10 h-10 bg-accent/10 rounded-full flex items-center justify-center">
-                      <Building2 className="w-5 h-5 text-accent" />
+                  <div className="bg-muted/50 rounded-xl p-3 sm:p-4 flex items-center gap-2 sm:gap-3">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 bg-accent/10 rounded-full flex items-center justify-center">
+                      <Building2 className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
                     </div>
-                    <div>
-                      <p className="font-medium">{selectedBeneficiary?.name}</p>
-                      <p className="text-sm text-muted-foreground">
+                    <div className="min-w-0">
+                      <p className="font-medium text-sm sm:text-base truncate">{selectedBeneficiary?.name}</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground truncate">
                         {selectedBeneficiary?.bankName} • ****{selectedBeneficiary?.accountNumber.slice(-4)}
                       </p>
                     </div>
@@ -460,21 +459,21 @@ export default function MoneyTransfer() {
 
                   {/* Transfer Mode */}
                   <div className="space-y-2">
-                    <Label>Transfer Mode</Label>
+                    <Label className="text-xs sm:text-sm">Transfer Mode</Label>
                     <div className="grid grid-cols-2 gap-2">
                       {(["IMPS", "NEFT"] as TransferMode[]).map((mode) => (
                         <button
                           key={mode}
                           onClick={() => setTransferMode(mode)}
                           className={cn(
-                            "p-3 rounded-xl border text-center transition-all",
+                            "p-2.5 sm:p-3 rounded-lg sm:rounded-xl border text-center transition-all",
                             transferMode === mode
                               ? "border-accent bg-accent/5"
                               : "border-border hover:border-accent/50"
                           )}
                         >
-                          <p className="font-medium">{mode}</p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="font-medium text-sm sm:text-base">{mode}</p>
+                          <p className="text-[10px] sm:text-xs text-muted-foreground">
                             {mode === "IMPS" ? "Instant (24x7)" : "Within 2 hours"}
                           </p>
                         </button>
@@ -484,8 +483,8 @@ export default function MoneyTransfer() {
 
                   {/* Amount Selection */}
                   <div className="space-y-2">
-                    <Label>Transfer Amount</Label>
-                    <div className="flex flex-wrap gap-2">
+                    <Label className="text-xs sm:text-sm">Transfer Amount</Label>
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
                       {quickAmounts.map((amount) => (
                         <button
                           key={amount}
@@ -493,7 +492,7 @@ export default function MoneyTransfer() {
                             setSelectedAmount(amount);
                             setCustomAmount("");
                           }}
-                          className={cn("amount-chip", selectedAmount === amount && "active")}
+                          className={cn("amount-chip text-xs sm:text-sm", selectedAmount === amount && "active")}
                           disabled={amount > remainingLimit}
                         >
                           ₹{amount.toLocaleString()}
@@ -501,8 +500,8 @@ export default function MoneyTransfer() {
                       ))}
                     </div>
 
-                    <div className="relative mt-3">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">₹</span>
+                    <div className="relative mt-2 sm:mt-3">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">₹</span>
                       <Input
                         type="number"
                         placeholder="Enter custom amount"
@@ -511,16 +510,16 @@ export default function MoneyTransfer() {
                           setCustomAmount(e.target.value);
                           setSelectedAmount(null);
                         }}
-                        className="pl-8 h-12"
+                        className="pl-8 h-10 sm:h-12 text-sm sm:text-base"
                       />
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[10px] sm:text-xs text-muted-foreground">
                       Remaining daily limit: ₹{remainingLimit.toLocaleString()}
                     </p>
                   </div>
 
                   <Button
-                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-12 text-lg"
+                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-10 sm:h-12 text-sm sm:text-lg"
                     disabled={finalAmount < 100 || finalAmount > remainingLimit}
                     onClick={handleProceedToConfirm}
                   >
@@ -531,25 +530,25 @@ export default function MoneyTransfer() {
 
               {/* Step: Confirmation */}
               {step === "confirm" && (
-                <div className="space-y-6 animate-fade-in">
+                <div className="space-y-4 sm:space-y-6 animate-fade-in">
                   <button
                     onClick={() => setStep("amount")}
-                    className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
+                    className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground hover:text-foreground"
                   >
-                    <ArrowLeft className="w-4 h-4" />
+                    <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                     Back to edit
                   </button>
 
-                  <div className="bg-muted/50 rounded-xl p-4 space-y-4">
-                    <div className="flex items-center justify-between pb-3 border-b border-border">
+                  <div className="bg-muted/50 rounded-xl p-3 sm:p-4 space-y-3 sm:space-y-4">
+                    <div className="flex items-center justify-between pb-2 sm:pb-3 border-b border-border">
                       <div>
-                        <p className="text-sm text-muted-foreground">Sending</p>
-                        <p className="text-2xl font-bold">₹{finalAmount.toLocaleString()}</p>
+                        <p className="text-xs sm:text-sm text-muted-foreground">Sending</p>
+                        <p className="text-xl sm:text-2xl font-bold">₹{finalAmount.toLocaleString()}</p>
                       </div>
-                      <Badge variant="secondary">{transferMode}</Badge>
+                      <Badge variant="secondary" className="text-[10px] sm:text-xs">{transferMode}</Badge>
                     </div>
 
-                    <div className="space-y-3 text-sm">
+                    <div className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">From (Sender)</span>
                         <span className="font-medium">{sender?.name}</span>
@@ -560,7 +559,7 @@ export default function MoneyTransfer() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Account Number</span>
-                        <span className="font-mono">{selectedBeneficiary?.accountNumber}</span>
+                        <span className="font-mono text-[10px] sm:text-sm">{selectedBeneficiary?.accountNumber}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">IFSC Code</span>
@@ -568,13 +567,13 @@ export default function MoneyTransfer() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-muted-foreground">Bank</span>
-                        <span>{selectedBeneficiary?.bankName}</span>
+                        <span className="text-right max-w-[120px] sm:max-w-none truncate">{selectedBeneficiary?.bankName}</span>
                       </div>
                     </div>
                   </div>
 
                   <Button
-                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-12 text-lg"
+                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-10 sm:h-12 text-sm sm:text-lg"
                     onClick={handleConfirm}
                   >
                     Confirm & Transfer ₹{finalAmount.toLocaleString()}
@@ -585,10 +584,10 @@ export default function MoneyTransfer() {
 
             {/* Summary Section */}
             <div className="lg:col-span-2">
-              <div className="bg-card rounded-2xl border border-border p-6 sticky top-24">
-                <h3 className="font-semibold text-foreground mb-4">Transfer Summary</h3>
+              <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-6 sticky top-24">
+                <h3 className="font-semibold text-foreground mb-3 sm:mb-4 text-sm sm:text-base">Transfer Summary</h3>
 
-                <div className="space-y-3 text-sm">
+                <div className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Sender</span>
                     <span className="font-medium">{sender?.name || "—"}</span>
@@ -633,12 +632,12 @@ export default function MoneyTransfer() {
                   </div>
                 </div>
 
-                <div className="mt-6 p-3 bg-muted/50 rounded-xl text-xs text-muted-foreground">
+                <div className="mt-4 sm:mt-6 p-2.5 sm:p-3 bg-muted/50 rounded-lg sm:rounded-xl text-[10px] sm:text-xs text-muted-foreground">
                   <p>Wallet Balance: <span className="font-semibold text-foreground">₹45,230</span></p>
                 </div>
 
                 {sender && (
-                  <div className="mt-4 p-3 bg-accent/10 rounded-xl text-xs">
+                  <div className="mt-3 sm:mt-4 p-2.5 sm:p-3 bg-accent/10 rounded-lg sm:rounded-xl text-[10px] sm:text-xs">
                     <div className="flex justify-between mb-1">
                       <span className="text-muted-foreground">Daily Limit</span>
                       <span className="font-medium">₹{sender.dailyLimit.toLocaleString()}</span>

@@ -144,61 +144,61 @@ export default function AEPS() {
 
   return (
     <MainLayout>
-      <div className="max-w-4xl mx-auto">
+      <div className="w-full max-w-4xl mx-auto space-y-4 sm:space-y-6">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
+        <nav className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-muted-foreground">
           <Link to="/" className="hover:text-foreground">Home</Link>
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
           <Link to="/services" className="hover:text-foreground">Services</Link>
-          <ChevronRight className="w-4 h-4" />
+          <ChevronRight className="w-3 h-3 sm:w-4 sm:h-4" />
           <span className="text-foreground">AEPS</span>
         </nav>
 
         {step === "success" ? (
-          <div className="bg-card rounded-2xl border border-border p-8 text-center animate-fade-in">
-            <div className="w-20 h-20 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-6">
-              <CheckCircle2 className="w-10 h-10 text-success" />
+          <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-8 text-center animate-fade-in">
+            <div className="w-16 h-16 sm:w-20 sm:h-20 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+              <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10 text-success" />
             </div>
-            <h2 className="text-2xl font-bold text-foreground mb-2">{getSuccessMessage()}</h2>
-            <p className="text-muted-foreground mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-2">{getSuccessMessage()}</h2>
+            <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6">
               Transaction completed for Aadhaar ****{aadhaarNumber.replace(/\s/g, "").slice(-4)}
             </p>
 
-            <div className="bg-muted/50 rounded-xl p-4 mb-6 max-w-sm mx-auto">
-              <div className="flex justify-between text-sm mb-2">
+            <div className="bg-muted/50 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6 max-w-sm mx-auto">
+              <div className="flex justify-between text-xs sm:text-sm mb-2">
                 <span className="text-muted-foreground">Transaction ID</span>
                 <span className="font-mono font-medium">AEPS{Date.now().toString().slice(-8)}</span>
               </div>
-              <div className="flex justify-between text-sm mb-2">
+              <div className="flex justify-between text-xs sm:text-sm mb-2">
                 <span className="text-muted-foreground">RRN Number</span>
-                <span className="font-mono font-medium">{Math.floor(Math.random() * 900000000000) + 100000000000}</span>
+                <span className="font-mono font-medium text-[10px] sm:text-sm">{Math.floor(Math.random() * 900000000000) + 100000000000}</span>
               </div>
               {selectedService === "withdrawal" && (
-                <div className="flex justify-between text-sm mb-2">
+                <div className="flex justify-between text-xs sm:text-sm mb-2">
                   <span className="text-muted-foreground">Amount</span>
                   <span className="font-medium">₹{finalAmount}</span>
                 </div>
               )}
               {selectedService === "balance" && (
-                <div className="flex justify-between text-sm mb-2">
+                <div className="flex justify-between text-xs sm:text-sm mb-2">
                   <span className="text-muted-foreground">Available Balance</span>
                   <span className="font-bold text-success">₹24,530.50</span>
                 </div>
               )}
-              <div className="flex justify-between text-sm mb-2">
+              <div className="flex justify-between text-xs sm:text-sm mb-2">
                 <span className="text-muted-foreground">Commission Earned</span>
                 <span className="text-success font-medium">+₹{getCommission().toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-sm">
+              <div className="flex justify-between text-xs sm:text-sm">
                 <span className="text-muted-foreground">Bank</span>
                 <span className="font-medium">{selectedBankDetails?.shortName}</span>
               </div>
             </div>
 
             {selectedService === "statement" && (
-              <div className="bg-muted/50 rounded-xl p-4 mb-6 max-w-md mx-auto text-left">
-                <h4 className="font-semibold mb-3 text-sm">Last 5 Transactions</h4>
-                <div className="space-y-2 text-xs">
+              <div className="bg-muted/50 rounded-xl p-3 sm:p-4 mb-4 sm:mb-6 max-w-md mx-auto text-left">
+                <h4 className="font-semibold mb-2 sm:mb-3 text-xs sm:text-sm">Last 5 Transactions</h4>
+                <div className="space-y-1.5 sm:space-y-2 text-[10px] sm:text-xs">
                   {[
                     { date: "28 Jan", desc: "UPI/CR", amount: "+₹1,500" },
                     { date: "25 Jan", desc: "ATM/DR", amount: "-₹2,000" },
@@ -218,23 +218,23 @@ export default function AEPS() {
               </div>
             )}
 
-            <div className="flex justify-center gap-3">
-              <Button variant="outline" onClick={handleReset}>
+            <div className="flex justify-center gap-2 sm:gap-3">
+              <Button variant="outline" size="sm" className="h-9 sm:h-10 text-xs sm:text-sm" onClick={handleReset}>
                 New Transaction
               </Button>
-              <Button className="bg-accent hover:bg-accent/90">
+              <Button size="sm" className="h-9 sm:h-10 text-xs sm:text-sm bg-accent hover:bg-accent/90">
                 Print Receipt
               </Button>
             </div>
           </div>
         ) : step === "processing" ? (
-          <div className="bg-card rounded-2xl border border-border p-8 text-center animate-fade-in">
-            <Loader2 className="w-16 h-16 text-accent mx-auto mb-6 animate-spin" />
-            <h2 className="text-xl font-bold text-foreground mb-2">Processing Transaction</h2>
-            <p className="text-muted-foreground">Connecting to NPCI AEPS server...</p>
+          <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-8 text-center animate-fade-in">
+            <Loader2 className="w-12 h-12 sm:w-16 sm:h-16 text-accent mx-auto mb-4 sm:mb-6 animate-spin" />
+            <h2 className="text-lg sm:text-xl font-bold text-foreground mb-2">Processing Transaction</h2>
+            <p className="text-sm sm:text-base text-muted-foreground">Connecting to NPCI AEPS server...</p>
           </div>
         ) : step === "biometric" ? (
-          <div className="bg-card rounded-2xl border border-border p-8 text-center animate-fade-in">
+          <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-8 text-center animate-fade-in">
             <button
               onClick={() => setStep("input")}
               className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6"
@@ -264,12 +264,12 @@ export default function AEPS() {
               )}
             </div>
 
-            <h2 className="text-xl font-bold text-foreground mb-2">
+            <h2 className="text-lg sm:text-xl font-bold text-foreground mb-2">
               {biometricStatus === "waiting" && "Capture Fingerprint"}
               {biometricStatus === "scanning" && "Scanning..."}
               {biometricStatus === "success" && "Fingerprint Captured!"}
             </h2>
-            <p className="text-muted-foreground mb-6">
+            <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6">
               {biometricStatus === "waiting" && "Place customer's finger on the biometric device"}
               {biometricStatus === "scanning" && "Please hold still while we capture the fingerprint"}
               {biometricStatus === "success" && "Biometric authentication successful"}
@@ -277,7 +277,7 @@ export default function AEPS() {
 
             {biometricStatus === "waiting" && (
               <Button
-                className="bg-accent hover:bg-accent/90 text-accent-foreground"
+                className="bg-accent hover:bg-accent/90 text-accent-foreground h-9 sm:h-10 text-sm"
                 onClick={handleBiometricCapture}
               >
                 <Fingerprint className="w-4 h-4 mr-2" />
@@ -285,7 +285,7 @@ export default function AEPS() {
               </Button>
             )}
 
-            <div className="mt-6 p-3 bg-muted/50 rounded-xl text-xs text-muted-foreground flex items-start gap-2">
+            <div className="mt-4 sm:mt-6 p-3 bg-muted/50 rounded-xl text-[10px] sm:text-xs text-muted-foreground flex items-start gap-2">
               <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" />
               <p className="text-left">
                 Ensure the biometric device is connected and customer's finger is clean and dry for accurate capture.
@@ -293,30 +293,30 @@ export default function AEPS() {
             </div>
           </div>
         ) : (
-          <div className="grid lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6">
             {/* Form Section */}
-            <div className="lg:col-span-3 bg-card rounded-2xl border border-border p-6">
-              <div className="flex items-center gap-3 mb-6">
+            <div className="lg:col-span-3 bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-6">
+              <div className="flex items-center gap-3 mb-4 sm:mb-6">
                 <div className="p-2 bg-accent/10 rounded-xl">
-                  <Fingerprint className="w-6 h-6 text-accent" />
+                  <Fingerprint className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
                 </div>
                 <div>
-                  <h1 className="text-xl font-bold text-foreground">AEPS</h1>
-                  <p className="text-sm text-muted-foreground">Aadhaar Enabled Payment System</p>
+                  <h1 className="text-lg sm:text-xl font-bold text-foreground">AEPS</h1>
+                  <p className="text-xs sm:text-sm text-muted-foreground">Aadhaar Enabled Payment System</p>
                 </div>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {/* Service Type Selection */}
                 <div className="space-y-2">
-                  <Label>Service Type</Label>
-                  <div className="grid grid-cols-3 gap-2">
+                  <Label className="text-xs sm:text-sm">Service Type</Label>
+                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                     {serviceTypes.map((service) => (
                       <button
                         key={service.id}
                         onClick={() => setSelectedService(service.id as ServiceType)}
                         className={cn(
-                          "p-3 rounded-xl border text-center transition-all",
+                          "p-2 sm:p-3 rounded-lg sm:rounded-xl border text-center transition-all",
                           selectedService === service.id
                             ? "border-accent bg-accent/5"
                             : "border-border hover:border-accent/50"
@@ -324,11 +324,11 @@ export default function AEPS() {
                       >
                         <service.icon
                           className={cn(
-                            "w-6 h-6 mx-auto mb-2",
+                            "w-5 h-5 sm:w-6 sm:h-6 mx-auto mb-1 sm:mb-2",
                             selectedService === service.id ? "text-accent" : "text-muted-foreground"
                           )}
                         />
-                        <p className="text-xs font-medium">{service.name}</p>
+                        <p className="text-[10px] sm:text-xs font-medium leading-tight">{service.name}</p>
                       </button>
                     ))}
                   </div>
@@ -336,17 +336,17 @@ export default function AEPS() {
 
                 {/* Aadhaar Number Input */}
                 <div className="space-y-2">
-                  <Label htmlFor="aadhaar">Aadhaar Number</Label>
+                  <Label htmlFor="aadhaar" className="text-xs sm:text-sm">Aadhaar Number</Label>
                   <Input
                     id="aadhaar"
                     type="text"
                     placeholder="XXXX XXXX XXXX"
                     value={formatAadhaar(aadhaarNumber)}
                     onChange={(e) => setAadhaarNumber(e.target.value.replace(/\D/g, "").slice(0, 12))}
-                    className="text-lg h-12 tracking-widest"
+                    className="text-base sm:text-lg h-10 sm:h-12 tracking-widest"
                   />
                   {aadhaarNumber.length > 0 && aadhaarNumber.length < 12 && (
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs sm:text-sm text-muted-foreground">
                       {12 - aadhaarNumber.length} more digits needed
                     </p>
                   )}
@@ -354,17 +354,17 @@ export default function AEPS() {
 
                 {/* Mobile Number Input */}
                 <div className="space-y-2">
-                  <Label htmlFor="mobile">Mobile Number (Linked to Aadhaar)</Label>
+                  <Label htmlFor="mobile" className="text-xs sm:text-sm">Mobile Number (Linked to Aadhaar)</Label>
                   <Input
                     id="mobile"
                     type="tel"
                     placeholder="Enter 10 digit mobile number"
                     value={mobileNumber}
                     onChange={(e) => setMobileNumber(e.target.value.replace(/\D/g, "").slice(0, 10))}
-                    className="text-lg h-12"
+                    className="text-base sm:text-lg h-10 sm:h-12"
                   />
                   {mobileNumber.length > 0 && mobileNumber.length < 10 && (
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs sm:text-sm text-muted-foreground">
                       {10 - mobileNumber.length} more digits needed
                     </p>
                   )}
@@ -372,20 +372,20 @@ export default function AEPS() {
 
                 {/* Bank Selection */}
                 <div className="space-y-2">
-                  <Label>Select Bank</Label>
-                  <div className="grid grid-cols-4 gap-2">
+                  <Label className="text-xs sm:text-sm">Select Bank</Label>
+                  <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                     {banks.map((bank) => (
                       <button
                         key={bank.id}
                         onClick={() => setSelectedBank(bank.id)}
                         className={cn(
-                          "p-3 rounded-xl border text-center transition-all",
+                          "p-2 sm:p-3 rounded-lg sm:rounded-xl border text-center transition-all",
                           selectedBank === bank.id
                             ? "border-accent bg-accent/5"
                             : "border-border hover:border-accent/50"
                         )}
                       >
-                        <p className="text-xs font-medium">{bank.shortName}</p>
+                        <p className="text-[10px] sm:text-xs font-medium">{bank.shortName}</p>
                       </button>
                     ))}
                   </div>
@@ -394,10 +394,10 @@ export default function AEPS() {
                 {/* Amount Selection (only for withdrawal) */}
                 {selectedService === "withdrawal" && (
                   <div className="space-y-2">
-                    <Label>Withdrawal Amount</Label>
+                    <Label className="text-xs sm:text-sm">Withdrawal Amount</Label>
 
                     {/* Quick Amount Chips */}
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
                       {quickAmounts.map((amount) => (
                         <button
                           key={amount}
@@ -405,7 +405,7 @@ export default function AEPS() {
                             setSelectedAmount(amount);
                             setCustomAmount("");
                           }}
-                          className={cn("amount-chip", selectedAmount === amount && "active")}
+                          className={cn("amount-chip text-xs sm:text-sm", selectedAmount === amount && "active")}
                         >
                           ₹{amount.toLocaleString()}
                         </button>
@@ -413,8 +413,8 @@ export default function AEPS() {
                     </div>
 
                     {/* Custom Amount */}
-                    <div className="relative mt-3">
-                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">₹</span>
+                    <div className="relative mt-2 sm:mt-3">
+                      <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm">₹</span>
                       <Input
                         type="number"
                         placeholder="Enter custom amount (min ₹100)"
@@ -423,10 +423,10 @@ export default function AEPS() {
                           setCustomAmount(e.target.value);
                           setSelectedAmount(null);
                         }}
-                        className="pl-8 h-12"
+                        className="pl-8 h-10 sm:h-12 text-sm sm:text-base"
                       />
                     </div>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[10px] sm:text-xs text-muted-foreground">
                       Maximum withdrawal: ₹10,000 per transaction
                     </p>
                   </div>
@@ -434,11 +434,11 @@ export default function AEPS() {
 
                 {/* Proceed Button */}
                 <Button
-                  className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-12 text-lg"
+                  className="w-full bg-accent hover:bg-accent/90 text-accent-foreground h-10 sm:h-12 text-sm sm:text-lg"
                   disabled={!isFormValid()}
                   onClick={handleProceed}
                 >
-                  <Fingerprint className="w-5 h-5 mr-2" />
+                  <Fingerprint className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                   Proceed to Biometric
                 </Button>
               </div>
@@ -446,10 +446,10 @@ export default function AEPS() {
 
             {/* Summary Section */}
             <div className="lg:col-span-2">
-              <div className="bg-card rounded-2xl border border-border p-6 sticky top-24">
-                <h3 className="font-semibold text-foreground mb-4">Transaction Summary</h3>
+              <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-6 sticky top-24">
+                <h3 className="font-semibold text-foreground mb-3 sm:mb-4 text-sm sm:text-base">Transaction Summary</h3>
 
-                <div className="space-y-3 text-sm">
+                <div className="space-y-2 sm:space-y-3 text-xs sm:text-sm">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Service</span>
                     <Badge variant="secondary">
@@ -500,14 +500,14 @@ export default function AEPS() {
                   )}
                 </div>
 
-                <div className="mt-6 p-3 bg-muted/50 rounded-xl text-xs text-muted-foreground">
+                <div className="mt-4 sm:mt-6 p-2.5 sm:p-3 bg-muted/50 rounded-lg sm:rounded-xl text-[10px] sm:text-xs text-muted-foreground">
                   <p>
                     AEPS Balance: <span className="font-semibold text-foreground">₹12,500</span>
                   </p>
                 </div>
 
-                <div className="mt-4 p-3 bg-warning/10 rounded-xl text-xs text-warning-foreground flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-warning" />
+                <div className="mt-3 sm:mt-4 p-2.5 sm:p-3 bg-warning/10 rounded-lg sm:rounded-xl text-[10px] sm:text-xs text-warning-foreground flex items-start gap-2">
+                  <AlertCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 mt-0.5 flex-shrink-0 text-warning" />
                   <p>Ensure customer's Aadhaar is linked to their bank account for successful transaction.</p>
                 </div>
               </div>
