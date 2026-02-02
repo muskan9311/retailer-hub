@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { 
-  LayoutDashboard, 
-  Grid3X3, 
-  FileText, 
-  Wallet, 
-  HelpCircle, 
-  User, 
+import {
+  LayoutDashboard,
+  Grid3X3,
+  FileText,
+  Wallet,
+  HelpCircle,
+  User,
   ChevronLeft,
   ChevronRight,
   CreditCard,
@@ -14,13 +14,16 @@ import {
   Zap,
   Train,
   Shield,
-  Building2
+  Building2,
+  Settings,
+  History
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const mainNavItems = [
   { icon: LayoutDashboard, label: "Dashboard", path: "/" },
   { icon: Grid3X3, label: "Services", path: "/services" },
+  { icon: History, label: "Transactions", path: "/transactions" },
   { icon: FileText, label: "Reports", path: "/reports" },
   { icon: Wallet, label: "Wallet", path: "/wallet" },
 ];
@@ -36,6 +39,7 @@ const serviceCategories = [
 
 const bottomNavItems = [
   { icon: HelpCircle, label: "Support", path: "/support" },
+  { icon: Settings, label: "Settings", path: "/settings" },
   { icon: User, label: "Profile", path: "/profile" },
 ];
 

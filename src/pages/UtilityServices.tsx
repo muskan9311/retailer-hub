@@ -1,6 +1,6 @@
 import { MainLayout } from "@/components/layout/MainLayout";
 import { ServiceCard } from "@/components/dashboard/ServiceCard";
-import { ChevronRight, Zap, Droplets, Flame, Wifi } from "lucide-react";
+import { ChevronRight, Zap, Droplets, Flame, Wifi, Fuel, CreditCard } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const services = [
@@ -28,6 +28,18 @@ const services = [
     description: "Internet & landline bill payments",
     path: "/services/utilities/broadband",
   },
+  {
+    icon: Fuel,
+    label: "LPG Gas Booking",
+    description: "Book LPG cylinders - Indane, HP, Bharat Gas",
+    path: "/services/utilities/lpg",
+  },
+  {
+    icon: CreditCard,
+    label: "Credit Card Bill",
+    description: "Pay credit card bills for all major banks",
+    path: "/services/utilities/credit-card",
+  },
 ];
 
 export default function UtilityServices() {
@@ -50,7 +62,7 @@ export default function UtilityServices() {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-foreground">Bill Payments</h1>
-            <p className="text-muted-foreground">Electricity, Water, Gas & Broadband bills</p>
+            <p className="text-muted-foreground">Electricity, Water, Gas, Broadband, LPG & Credit Card bills</p>
           </div>
         </div>
 
@@ -70,7 +82,7 @@ export default function UtilityServices() {
         {/* Info Card */}
         <div className="mt-8 p-4 bg-muted/50 rounded-xl">
           <h3 className="font-semibold mb-2">Commission Rates</h3>
-          <div className="grid sm:grid-cols-4 gap-4 text-sm">
+          <div className="grid sm:grid-cols-3 lg:grid-cols-6 gap-4 text-sm">
             <div>
               <p className="text-muted-foreground">Electricity</p>
               <p className="font-medium text-success">0.3% commission</p>
@@ -86,6 +98,14 @@ export default function UtilityServices() {
             <div>
               <p className="text-muted-foreground">Broadband</p>
               <p className="font-medium text-success">1% commission</p>
+            </div>
+            <div>
+              <p className="text-muted-foreground">LPG Booking</p>
+              <p className="font-medium text-success">₹10 per cylinder</p>
+            </div>
+            <div>
+              <p className="text-muted-foreground">Credit Card</p>
+              <p className="font-medium text-success">0.5% commission</p>
             </div>
           </div>
         </div>

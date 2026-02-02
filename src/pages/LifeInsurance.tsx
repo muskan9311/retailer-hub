@@ -17,21 +17,14 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 
 const insurers = [
-  { id: "lic", name: "LIC of India", logo: "🏛️" },
-  { id: "hdfc-life", name: "HDFC Life", logo: "🔵" },
-  { id: "icici-pru", name: "ICICI Prudential", logo: "🟠" },
-  { id: "sbi-life", name: "SBI Life", logo: "🔷" },
-  { id: "max-life", name: "Max Life", logo: "🟢" },
-  { id: "bajaj-life", name: "Bajaj Allianz Life", logo: "🔴" },
+  { id: "lic", name: "LIC of India", color: "bg-[#00274C]", textColor: "text-white", initial: "LIC" },
+  { id: "hdfc-life", name: "HDFC Life", color: "bg-[#004C8F]", textColor: "text-white", initial: "H" },
+  { id: "icici-pru", name: "ICICI Prudential", color: "bg-[#F58220]", textColor: "text-white", initial: "IP" },
+  { id: "sbi-life", name: "SBI Life", color: "bg-[#22409A]", textColor: "text-white", initial: "SBI" },
+  { id: "max-life", name: "Max Life", color: "bg-[#E31837]", textColor: "text-white", initial: "M" },
+  { id: "bajaj-life", name: "Bajaj Allianz Life", color: "bg-[#0066B3]", textColor: "text-white", initial: "BA" },
 ];
 
 interface PolicyDetails {
@@ -250,7 +243,9 @@ export default function LifeInsurance() {
                               : "border-border hover:border-accent/50"
                           )}
                         >
-                          <span className="text-2xl">{insurer.logo}</span>
+                          <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center mx-auto font-bold text-xs", insurer.color, insurer.textColor)}>
+                            {insurer.initial}
+                          </div>
                           <p className="text-xs font-medium mt-1 truncate">{insurer.name.split(" ")[0]}</p>
                         </button>
                       ))}

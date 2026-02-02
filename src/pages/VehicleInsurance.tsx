@@ -25,12 +25,12 @@ const vehicleTypes = [
 ];
 
 const insurers = [
-  { id: "icici-lombard", name: "ICICI Lombard", logo: "🔵" },
-  { id: "hdfc-ergo", name: "HDFC Ergo", logo: "🔴" },
-  { id: "bajaj-allianz", name: "Bajaj Allianz", logo: "🟠" },
-  { id: "new-india", name: "New India Assurance", logo: "🟢" },
-  { id: "tata-aig", name: "Tata AIG", logo: "🟣" },
-  { id: "reliance", name: "Reliance General", logo: "⚫" },
+  { id: "icici-lombard", name: "ICICI Lombard", color: "bg-[#F58220]", textColor: "text-white", initial: "IL" },
+  { id: "hdfc-ergo", name: "HDFC Ergo", color: "bg-[#E31837]", textColor: "text-white", initial: "HE" },
+  { id: "bajaj-allianz", name: "Bajaj Allianz", color: "bg-[#0066B3]", textColor: "text-white", initial: "BA" },
+  { id: "new-india", name: "New India Assurance", color: "bg-[#006B3F]", textColor: "text-white", initial: "NI" },
+  { id: "tata-aig", name: "Tata AIG", color: "bg-[#486AAE]", textColor: "text-white", initial: "TA" },
+  { id: "reliance", name: "Reliance General", color: "bg-[#D31145]", textColor: "text-white", initial: "RG" },
 ];
 
 interface PolicyDetails {
@@ -281,7 +281,9 @@ export default function VehicleInsurance() {
                               : "border-border hover:border-accent/50"
                           )}
                         >
-                          <span className="text-xl">{insurer.logo}</span>
+                          <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center mx-auto font-bold text-xs", insurer.color, insurer.textColor)}>
+                            {insurer.initial}
+                          </div>
                           <p className="text-xs font-medium mt-1 truncate">{insurer.name.split(" ")[0]}</p>
                         </button>
                       ))}

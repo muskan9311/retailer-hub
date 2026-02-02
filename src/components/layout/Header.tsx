@@ -1,4 +1,5 @@
-import { Search, Bell, Menu } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Search, Bell, Menu, Moon, Sun } from "lucide-react";
 import { Link } from "react-router-dom";
 import { WalletWidget } from "./WalletWidget";
 import { Input } from "@/components/ui/input";
@@ -9,6 +10,18 @@ interface HeaderProps {
 }
 
 export function Header({ onMenuClick }: HeaderProps) {
+  const [isDark, setIsDark] = useState(() => {
+    return document.documentElement.classList.contains("dark");
+  });
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add("dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+    }
+  }, [isDark]);
+
   return (
     <header className="sticky-wallet">
       <div className="flex items-center justify-between px-4 py-3 gap-4">
@@ -52,6 +65,16 @@ export function Header({ onMenuClick }: HeaderProps) {
             <p className="text-sm font-bold text-primary">₹45,230</p>
           </div>
         </Link>
+
+        {/* Dark Mode Toggle */}
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => setIsDark(!isDark)}
+          className="hidden sm:flex"
+        >
+          {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+        </Button>
 
         {/* Notifications */}
         <Button variant="ghost" size="icon" className="relative" asChild>

@@ -34,6 +34,10 @@ import Wallet from "./pages/Wallet";
 import Profile from "./pages/Profile";
 import Support from "./pages/Support";
 import Notifications from "./pages/Notifications";
+import Settings from "./pages/Settings";
+import TransactionHistory from "./pages/TransactionHistory";
+import LPGBooking from "./pages/LPGBooking";
+import CreditCardBill from "./pages/CreditCardBill";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -76,6 +80,10 @@ const App = () => (
           <Route path="/profile" element={<Profile />} />
           <Route path="/support" element={<Support />} />
           <Route path="/notifications" element={<Notifications />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/transactions" element={<TransactionHistory />} />
+          <Route path="/services/utilities/lpg" element={<LPGBooking />} />
+          <Route path="/services/utilities/credit-card" element={<CreditCardBill />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

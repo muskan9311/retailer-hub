@@ -38,9 +38,9 @@ const pngProviders = [
 ];
 
 const lpgProviders = [
-  { id: "hp", name: "HP Gas", logo: "🔵" },
-  { id: "indane", name: "Indane Gas", logo: "🟢" },
-  { id: "bharat", name: "Bharat Gas", logo: "🔴" },
+  { id: "hp", name: "HP Gas", color: "bg-[#00843D]", textColor: "text-white", initial: "HP" },
+  { id: "indane", name: "Indane Gas", color: "bg-[#FF6B00]", textColor: "text-white", initial: "IN" },
+  { id: "bharat", name: "Bharat Gas", color: "bg-[#E31E24]", textColor: "text-white", initial: "BG" },
 ];
 
 interface BillDetails {
@@ -354,7 +354,9 @@ export default function GasBill() {
                                 : "border-border hover:border-accent/50"
                             )}
                           >
-                            <span className="text-2xl">{provider.logo}</span>
+                            <div className={cn("w-10 h-10 rounded-lg flex items-center justify-center mx-auto font-bold text-sm", provider.color, provider.textColor)}>
+                              {provider.initial}
+                            </div>
                             <p className="text-xs font-medium mt-1">{provider.name}</p>
                           </button>
                         ))}
