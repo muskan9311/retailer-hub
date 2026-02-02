@@ -60,38 +60,38 @@ export function LoadWallet() {
 
   return (
     <>
-      <div className="bg-card rounded-2xl border border-border p-6">
-        <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-          <ArrowDownRight className="w-5 h-5 text-accent" />
+      <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-6">
+        <h2 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4 flex items-center gap-2">
+          <ArrowDownRight className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
           Load Wallet
         </h2>
 
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           <div className="space-y-2">
-            <Label>Amount</Label>
+            <Label className="text-xs sm:text-sm">Amount</Label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">₹</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground text-sm sm:text-base">₹</span>
               <Input
                 type="number"
                 placeholder="Enter amount"
                 value={amount}
                 onChange={(e) => handleAmountChange(e.target.value)}
-                className="h-12 pl-8 text-lg"
+                className="h-10 sm:h-12 pl-7 sm:pl-8 text-base sm:text-lg"
               />
             </div>
             {finalAmount > 0 && finalAmount < 100 && (
-              <p className="text-sm text-destructive">Minimum amount is ₹100</p>
+              <p className="text-xs sm:text-sm text-destructive">Minimum amount is ₹100</p>
             )}
           </div>
 
           <div className="space-y-2">
-            <Label>Quick Select</Label>
-            <div className="grid grid-cols-3 gap-2">
+            <Label className="text-xs sm:text-sm">Quick Select</Label>
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
               {quickAmounts.map((amt) => (
                 <button
                   key={amt}
                   onClick={() => handleQuickSelect(amt)}
-                  className={cn("amount-chip text-center", selectedAmount === amt && "active")}
+                  className={cn("amount-chip text-center text-xs sm:text-sm py-2 sm:py-2.5", selectedAmount === amt && "active")}
                 >
                   ₹{amt.toLocaleString("en-IN")}
                 </button>
@@ -100,37 +100,37 @@ export function LoadWallet() {
           </div>
 
           <div className="space-y-2">
-            <Label>Payment Method</Label>
+            <Label className="text-xs sm:text-sm">Payment Method</Label>
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => setPaymentMethod("upi")}
                 className={cn(
-                  "p-3 rounded-xl border text-center transition-all",
+                  "p-2.5 sm:p-3 rounded-lg sm:rounded-xl border text-center transition-all",
                   paymentMethod === "upi"
                     ? "border-accent bg-accent/5"
                     : "border-border hover:border-accent/50"
                 )}
               >
-                <QrCode className={cn("w-5 h-5 mx-auto mb-1", paymentMethod === "upi" ? "text-accent" : "text-muted-foreground")} />
-                <span className="text-sm font-medium">UPI / QR</span>
+                <QrCode className={cn("w-4 h-4 sm:w-5 sm:h-5 mx-auto mb-1", paymentMethod === "upi" ? "text-accent" : "text-muted-foreground")} />
+                <span className="text-xs sm:text-sm font-medium">UPI / QR</span>
               </button>
               <button
                 onClick={() => setPaymentMethod("netbanking")}
                 className={cn(
-                  "p-3 rounded-xl border text-center transition-all",
+                  "p-2.5 sm:p-3 rounded-lg sm:rounded-xl border text-center transition-all",
                   paymentMethod === "netbanking"
                     ? "border-accent bg-accent/5"
                     : "border-border hover:border-accent/50"
                 )}
               >
-                <Building className={cn("w-5 h-5 mx-auto mb-1", paymentMethod === "netbanking" ? "text-accent" : "text-muted-foreground")} />
-                <span className="text-sm font-medium">Net Banking</span>
+                <Building className={cn("w-4 h-4 sm:w-5 sm:h-5 mx-auto mb-1", paymentMethod === "netbanking" ? "text-accent" : "text-muted-foreground")} />
+                <span className="text-xs sm:text-sm font-medium">Net Banking</span>
               </button>
             </div>
           </div>
 
           <Button
-            className="w-full h-12 bg-accent hover:bg-accent/90 text-accent-foreground"
+            className="w-full h-10 sm:h-12 bg-accent hover:bg-accent/90 text-accent-foreground text-sm sm:text-base"
             disabled={finalAmount < 100}
             onClick={handleProceed}
           >

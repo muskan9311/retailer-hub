@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { MainLayout } from "@/components/layout/MainLayout";
-import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -34,17 +33,17 @@ interface SettingItemProps {
 
 function SettingItem({ icon: Icon, title, description, children }: SettingItemProps) {
   return (
-    <div className="flex items-center justify-between py-4 border-b border-border last:border-0">
-      <div className="flex items-start gap-3">
-        <div className="p-2 bg-muted rounded-lg">
-          <Icon className="w-5 h-5 text-muted-foreground" />
+    <div className="flex items-center justify-between py-3 sm:py-4 border-b border-border last:border-0 gap-3">
+      <div className="flex items-start gap-2 sm:gap-3 min-w-0 flex-1">
+        <div className="p-1.5 sm:p-2 bg-muted rounded-lg flex-shrink-0">
+          <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground" />
         </div>
-        <div>
-          <p className="font-medium text-foreground">{title}</p>
-          <p className="text-sm text-muted-foreground">{description}</p>
+        <div className="min-w-0">
+          <p className="font-medium text-foreground text-sm sm:text-base">{title}</p>
+          <p className="text-xs sm:text-sm text-muted-foreground truncate">{description}</p>
         </div>
       </div>
-      <div>{children}</div>
+      <div className="flex-shrink-0">{children}</div>
     </div>
   );
 }
@@ -84,28 +83,28 @@ export default function Settings() {
 
   return (
     <MainLayout>
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div className="w-full max-w-3xl mx-auto space-y-4 sm:space-y-6">
         {/* Header */}
         <div className="flex items-center gap-3">
           <div className="p-2 bg-accent/10 rounded-xl">
-            <SettingsIcon className="w-6 h-6 text-accent" />
+            <SettingsIcon className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Settings</h1>
-            <p className="text-muted-foreground">Manage your app preferences</p>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground">Settings</h1>
+            <p className="text-sm sm:text-base text-muted-foreground">Manage your app preferences</p>
           </div>
         </div>
 
         {/* Appearance */}
-        <div className="bg-card rounded-2xl border border-border p-6">
-          <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Sun className="w-5 h-5 text-accent" />
+        <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-6">
+          <h2 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4 flex items-center gap-2">
+            <Sun className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
             Appearance
           </h2>
 
           <div className="space-y-2">
-            <Label>Theme</Label>
-            <div className="grid grid-cols-3 gap-3">
+            <Label className="text-xs sm:text-sm">Theme</Label>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {[
                 { value: "light", label: "Light", icon: Sun },
                 { value: "dark", label: "Dark", icon: Moon },
@@ -117,17 +116,17 @@ export default function Settings() {
                     key={option.value}
                     onClick={() => handleThemeChange(option.value as "light" | "dark" | "system")}
                     className={cn(
-                      "flex flex-col items-center gap-2 p-4 rounded-xl border transition-all",
+                      "flex flex-col items-center gap-1.5 sm:gap-2 p-3 sm:p-4 rounded-lg sm:rounded-xl border transition-all",
                       theme === option.value
                         ? "border-accent bg-accent/5"
                         : "border-border hover:border-accent/50"
                     )}
                   >
                     <Icon className={cn(
-                      "w-6 h-6",
+                      "w-5 h-5 sm:w-6 sm:h-6",
                       theme === option.value ? "text-accent" : "text-muted-foreground"
                     )} />
-                    <span className="text-sm font-medium">{option.label}</span>
+                    <span className="text-xs sm:text-sm font-medium">{option.label}</span>
                   </button>
                 );
               })}
@@ -136,9 +135,9 @@ export default function Settings() {
         </div>
 
         {/* Notifications */}
-        <div className="bg-card rounded-2xl border border-border p-6">
-          <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Bell className="w-5 h-5 text-accent" />
+        <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-6">
+          <h2 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4 flex items-center gap-2">
+            <Bell className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
             Notifications
           </h2>
 
@@ -211,9 +210,9 @@ export default function Settings() {
         </div>
 
         {/* Security */}
-        <div className="bg-card rounded-2xl border border-border p-6">
-          <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Shield className="w-5 h-5 text-accent" />
+        <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-6">
+          <h2 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4 flex items-center gap-2">
+            <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
             Security
           </h2>
 
@@ -255,14 +254,14 @@ export default function Settings() {
                   setSecurity({ ...security, sessionTimeout: value })
                 }
               >
-                <SelectTrigger className="w-32">
+                <SelectTrigger className="w-24 sm:w-32 h-9 text-xs sm:text-sm">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="15">15 mins</SelectItem>
-                  <SelectItem value="30">30 mins</SelectItem>
-                  <SelectItem value="60">1 hour</SelectItem>
-                  <SelectItem value="never">Never</SelectItem>
+                  <SelectItem value="15" className="text-xs sm:text-sm">15 mins</SelectItem>
+                  <SelectItem value="30" className="text-xs sm:text-sm">30 mins</SelectItem>
+                  <SelectItem value="60" className="text-xs sm:text-sm">1 hour</SelectItem>
+                  <SelectItem value="never" className="text-xs sm:text-sm">Never</SelectItem>
                 </SelectContent>
               </Select>
             </SettingItem>
@@ -270,9 +269,9 @@ export default function Settings() {
         </div>
 
         {/* Language */}
-        <div className="bg-card rounded-2xl border border-border p-6">
-          <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2">
-            <Globe className="w-5 h-5 text-accent" />
+        <div className="bg-card rounded-xl sm:rounded-2xl border border-border p-4 sm:p-6">
+          <h2 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4 flex items-center gap-2">
+            <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
             Language & Region
           </h2>
 
@@ -282,23 +281,23 @@ export default function Settings() {
             description="Choose your preferred language"
           >
             <Select value={language} onValueChange={setLanguage}>
-              <SelectTrigger className="w-40">
+              <SelectTrigger className="w-28 sm:w-40 h-9 text-xs sm:text-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="en">English</SelectItem>
-                <SelectItem value="hi">हिंदी</SelectItem>
-                <SelectItem value="ta">தமிழ்</SelectItem>
-                <SelectItem value="te">తెలుగు</SelectItem>
-                <SelectItem value="mr">मराठी</SelectItem>
-                <SelectItem value="bn">বাংলা</SelectItem>
+                <SelectItem value="en" className="text-xs sm:text-sm">English</SelectItem>
+                <SelectItem value="hi" className="text-xs sm:text-sm">हिंदी</SelectItem>
+                <SelectItem value="ta" className="text-xs sm:text-sm">தமிழ்</SelectItem>
+                <SelectItem value="te" className="text-xs sm:text-sm">తెలుగు</SelectItem>
+                <SelectItem value="mr" className="text-xs sm:text-sm">मराठी</SelectItem>
+                <SelectItem value="bn" className="text-xs sm:text-sm">বাংলা</SelectItem>
               </SelectContent>
             </Select>
           </SettingItem>
         </div>
 
         {/* Quick Links */}
-        <div className="bg-card rounded-2xl border border-border overflow-hidden">
+        <div className="bg-card rounded-xl sm:rounded-2xl border border-border overflow-hidden">
           {[
             { label: "Privacy Policy", href: "#" },
             { label: "Terms of Service", href: "#" },
@@ -308,18 +307,18 @@ export default function Settings() {
             <a
               key={index}
               href={link.href}
-              className="flex items-center justify-between p-4 hover:bg-muted/50 transition-colors border-b border-border last:border-0"
+              className="flex items-center justify-between p-3 sm:p-4 hover:bg-muted/50 transition-colors border-b border-border last:border-0"
             >
-              <span className="font-medium text-foreground">{link.label}</span>
-              <ChevronRight className="w-5 h-5 text-muted-foreground" />
+              <span className="font-medium text-foreground text-sm sm:text-base">{link.label}</span>
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground" />
             </a>
           ))}
         </div>
 
         {/* App Version */}
-        <div className="text-center text-sm text-muted-foreground py-4">
+        <div className="text-center text-xs sm:text-sm text-muted-foreground py-3 sm:py-4">
           <p>RetailPay v2.1.0</p>
-          <p className="text-xs mt-1">© 2025 RetailPay. All rights reserved.</p>
+          <p className="text-[10px] sm:text-xs mt-1">© 2025 RetailPay. All rights reserved.</p>
         </div>
       </div>
     </MainLayout>

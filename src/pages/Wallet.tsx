@@ -46,11 +46,11 @@ export default function WalletPage() {
 
   return (
     <MainLayout>
-      <div className="max-w-6xl mx-auto space-y-6">
-        <h1 className="text-2xl font-bold text-foreground">Wallet Management</h1>
+      <div className="w-full max-w-6xl mx-auto space-y-4 sm:space-y-6">
+        <h1 className="text-xl sm:text-2xl font-bold text-foreground">Wallet Management</h1>
 
         {/* Wallet Cards */}
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-6">
           <WalletCard
             title="Main Wallet"
             balance={walletBalance}
@@ -76,7 +76,7 @@ export default function WalletPage() {
         />
 
         {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 sm:gap-6">
           {/* Load Wallet Section */}
           <div className="lg:col-span-2">
             <LoadWallet />

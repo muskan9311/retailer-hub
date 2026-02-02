@@ -64,27 +64,27 @@ export function PromoBanner() {
   const Icon = current.icon;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl mb-6 animate-fade-in">
-      <div className={cn("p-6 text-primary-foreground", current.bgClass)}>
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-primary-foreground/20 rounded-xl">
-              <Icon className="w-6 h-6" />
+    <div className="relative overflow-hidden rounded-xl sm:rounded-2xl animate-fade-in">
+      <div className={cn("p-4 sm:p-6 text-primary-foreground", current.bgClass)}>
+        <div className="flex items-start sm:items-center justify-between gap-3">
+          <div className="flex items-start sm:items-center gap-3 sm:gap-4 flex-1 min-w-0">
+            <div className="p-2 sm:p-3 bg-primary-foreground/20 rounded-lg sm:rounded-xl flex-shrink-0">
+              <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <div>
-              <h3 className="font-bold text-lg">{current.title}</h3>
-              <p className="text-primary-foreground/80 text-sm">{current.description}</p>
+            <div className="min-w-0">
+              <h3 className="font-bold text-sm sm:text-lg leading-tight">{current.title}</h3>
+              <p className="text-primary-foreground/80 text-xs sm:text-sm mt-0.5 line-clamp-2">{current.description}</p>
             </div>
           </div>
-          
-          <div className="hidden sm:flex items-center gap-2">
-            <button 
+
+          <div className="hidden sm:flex items-center gap-2 flex-shrink-0">
+            <button
               onClick={prev}
               className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <button 
+            <button
               onClick={next}
               className="p-2 hover:bg-primary-foreground/10 rounded-full transition-colors"
             >
@@ -92,18 +92,18 @@ export function PromoBanner() {
             </button>
           </div>
         </div>
-        
+
         {/* Dots Indicator */}
-        <div className="flex justify-center gap-2 mt-4">
+        <div className="flex justify-center gap-1.5 sm:gap-2 mt-3 sm:mt-4">
           {banners.map((_, index) => (
             <button
               key={index}
               onClick={() => goTo(index)}
               className={cn(
-                "w-2 h-2 rounded-full transition-all",
-                index === currentIndex 
-                  ? "bg-primary-foreground w-6" 
-                  : "bg-primary-foreground/40 hover:bg-primary-foreground/60"
+                "h-1.5 sm:h-2 rounded-full transition-all",
+                index === currentIndex
+                  ? "bg-primary-foreground w-4 sm:w-6"
+                  : "bg-primary-foreground/40 hover:bg-primary-foreground/60 w-1.5 sm:w-2"
               )}
             />
           ))}

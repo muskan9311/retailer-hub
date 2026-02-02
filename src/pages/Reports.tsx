@@ -42,20 +42,20 @@ export default function Reports() {
 
   return (
     <MainLayout>
-      <div className="max-w-7xl mx-auto space-y-6">
+      <div className="w-full max-w-7xl mx-auto space-y-4 sm:space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">Transaction Reports</h1>
-            <p className="text-muted-foreground">View and export your transaction history</p>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground">Transaction Reports</h1>
+            <p className="text-sm sm:text-base text-muted-foreground">View and export your transaction history</p>
           </div>
           <div className="flex gap-2">
-            <Button variant="outline" size="sm">
-              <Calendar className="w-4 h-4 mr-2" />
+            <Button variant="outline" size="sm" className="text-xs sm:text-sm h-8 sm:h-9">
+              <Calendar className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
               Today
             </Button>
-            <Button variant="outline" size="sm">
-              <Download className="w-4 h-4 mr-2" />
+            <Button variant="outline" size="sm" className="text-xs sm:text-sm h-8 sm:h-9">
+              <Download className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
               Export
             </Button>
           </div>

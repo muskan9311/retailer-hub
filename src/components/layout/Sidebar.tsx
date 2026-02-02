@@ -53,9 +53,9 @@ export function Sidebar() {
   };
 
   return (
-    <aside 
+    <aside
       className={cn(
-        "hidden md:flex flex-col bg-sidebar text-sidebar-foreground h-screen sticky top-0 transition-all duration-300",
+        "hidden md:flex flex-col bg-sidebar text-sidebar-foreground min-h-screen h-full sticky top-0 transition-all duration-300 flex-shrink-0",
         collapsed ? "w-16" : "w-64"
       )}
     >

@@ -50,8 +50,8 @@ const categories = [
 export function ServiceCategories() {
   return (
     <section className="animate-fade-in" style={{ animationDelay: "0.1s" }}>
-      <h2 className="text-lg font-semibold text-foreground mb-4">All Services</h2>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <h2 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4">All Services</h2>
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-4">
         {categories.map((category) => (
           <ServiceCard
             key={category.path}

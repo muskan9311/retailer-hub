@@ -32,16 +32,44 @@ const formatCurrency = (amount: number) => {
 export function RecentTransactions() {
   return (
     <section className="animate-fade-in" style={{ animationDelay: "0.2s" }}>
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-lg font-semibold text-foreground">Recent Transactions</h2>
-        <Link to="/reports">
-          <Button variant="ghost" size="sm" className="text-accent hover:text-accent">
-            View All <ArrowRight className="w-4 h-4 ml-1" />
+      <div className="flex items-center justify-between mb-3 sm:mb-4">
+        <h2 className="text-base sm:text-lg font-semibold text-foreground">Recent Transactions</h2>
+        <Link to="/transactions">
+          <Button variant="ghost" size="sm" className="text-accent hover:text-accent text-xs sm:text-sm h-8 px-2 sm:px-3">
+            View All <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4 ml-1" />
           </Button>
         </Link>
       </div>
-      
-      <div className="bg-card rounded-xl border border-border overflow-hidden">
+
+      {/* Mobile Card Layout */}
+      <div className="sm:hidden space-y-3">
+        {recentTransactions.map((txn) => (
+          <div key={txn.id} className="bg-card rounded-xl border border-border p-3">
+            <div className="flex items-start justify-between mb-2">
+              <div className="flex-1 min-w-0">
+                <p className="font-medium text-foreground text-sm">{txn.type}</p>
+                <p className="text-xs text-muted-foreground truncate">{txn.customer}</p>
+              </div>
+              <Badge variant={txn.status} className="text-[10px] px-1.5 py-0.5 ml-2">
+                {txn.status.charAt(0).toUpperCase() + txn.status.slice(1)}
+              </Badge>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-border">
+              <div>
+                <p className="text-xs text-muted-foreground">{txn.id}</p>
+                <p className="text-[10px] text-muted-foreground">{txn.date}</p>
+              </div>
+              <div className="text-right">
+                <p className="font-semibold text-sm">{formatCurrency(txn.amount)}</p>
+                <p className="text-xs text-success">+{formatCurrency(txn.commission)}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Desktop Table Layout */}
+      <div className="hidden sm:block bg-card rounded-xl border border-border overflow-hidden">
         <div className="overflow-x-auto">
           <table className="data-table">
             <thead>

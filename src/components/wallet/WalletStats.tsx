@@ -32,16 +32,16 @@ export function WalletStats({ todayEarnings, todayLoad, todaySpent, pendingSettl
   ];
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
       {stats.map((stat, index) => (
-        <div key={index} className="bg-card rounded-xl border border-border p-4">
-          <div className="flex items-center gap-2 text-muted-foreground mb-1">
-            <stat.icon className="w-4 h-4" />
-            <span className="text-sm">{stat.label}</span>
+        <div key={index} className="bg-card rounded-xl border border-border p-3 sm:p-4">
+          <div className="flex items-center gap-1.5 sm:gap-2 text-muted-foreground mb-1">
+            <stat.icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <span className="text-xs sm:text-sm truncate">{stat.label}</span>
           </div>
           <p
             className={cn(
-              "text-2xl font-bold",
+              "text-lg sm:text-2xl font-bold",
               stat.color === "success" && "text-success",
               stat.color === "warning" && "text-warning",
               stat.color === "default" && "text-foreground"

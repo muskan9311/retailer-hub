@@ -19,7 +19,6 @@ import {
   AlertCircle,
   ExternalLink,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -100,26 +99,26 @@ export default function Support() {
 
   return (
     <MainLayout>
-      <div className="max-w-5xl mx-auto space-y-6">
+      <div className="w-full max-w-5xl mx-auto space-y-4 sm:space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold text-foreground">Help & Support</h1>
-          <p className="text-muted-foreground">Get help with your queries and issues</p>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground">Help & Support</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">Get help with your queries and issues</p>
         </div>
 
         {/* Quick Contact Options */}
-        <div className="grid sm:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
           <a
             href="tel:1800-123-4567"
-            className="flex items-center gap-4 p-4 bg-card rounded-xl border border-border hover:border-accent transition-colors"
+            className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-card rounded-xl border border-border hover:border-accent transition-colors"
           >
-            <div className="p-3 bg-success/10 rounded-xl">
-              <Phone className="w-6 h-6 text-success" />
+            <div className="p-2.5 sm:p-3 bg-success/10 rounded-xl">
+              <Phone className="w-5 h-5 sm:w-6 sm:h-6 text-success" />
             </div>
             <div>
-              <p className="font-semibold text-foreground">Call Us</p>
-              <p className="text-sm text-muted-foreground">1800-123-4567</p>
-              <p className="text-xs text-success">Toll Free</p>
+              <p className="font-semibold text-foreground text-sm sm:text-base">Call Us</p>
+              <p className="text-xs sm:text-sm text-muted-foreground">1800-123-4567</p>
+              <p className="text-[10px] sm:text-xs text-success">Toll Free</p>
             </div>
           </a>
 
@@ -127,55 +126,55 @@ export default function Support() {
             href="https://wa.me/919876543210"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-4 p-4 bg-card rounded-xl border border-border hover:border-accent transition-colors"
+            className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-card rounded-xl border border-border hover:border-accent transition-colors"
           >
-            <div className="p-3 bg-[#25D366]/10 rounded-xl">
-              <MessageCircle className="w-6 h-6 text-[#25D366]" />
+            <div className="p-2.5 sm:p-3 bg-[#25D366]/10 rounded-xl">
+              <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 text-[#25D366]" />
             </div>
             <div>
-              <p className="font-semibold text-foreground">WhatsApp</p>
-              <p className="text-sm text-muted-foreground">+91 98765 43210</p>
-              <p className="text-xs text-muted-foreground">Quick Response</p>
+              <p className="font-semibold text-foreground text-sm sm:text-base">WhatsApp</p>
+              <p className="text-xs sm:text-sm text-muted-foreground">+91 98765 43210</p>
+              <p className="text-[10px] sm:text-xs text-muted-foreground">Quick Response</p>
             </div>
           </a>
 
           <a
             href="mailto:support@retailpay.com"
-            className="flex items-center gap-4 p-4 bg-card rounded-xl border border-border hover:border-accent transition-colors"
+            className="flex items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-card rounded-xl border border-border hover:border-accent transition-colors"
           >
-            <div className="p-3 bg-accent/10 rounded-xl">
-              <Mail className="w-6 h-6 text-accent" />
+            <div className="p-2.5 sm:p-3 bg-accent/10 rounded-xl">
+              <Mail className="w-5 h-5 sm:w-6 sm:h-6 text-accent" />
             </div>
             <div>
-              <p className="font-semibold text-foreground">Email</p>
-              <p className="text-sm text-muted-foreground">support@retailpay.com</p>
-              <p className="text-xs text-muted-foreground">24hr Response</p>
+              <p className="font-semibold text-foreground text-sm sm:text-base">Email</p>
+              <p className="text-xs sm:text-sm text-muted-foreground truncate">support@retailpay.com</p>
+              <p className="text-[10px] sm:text-xs text-muted-foreground">24hr Response</p>
             </div>
           </a>
         </div>
 
         {/* Support Hours Banner */}
-        <div className="flex items-center gap-3 p-4 bg-primary/5 border border-primary/20 rounded-xl">
-          <Clock className="w-5 h-5 text-primary" />
+        <div className="flex items-start sm:items-center gap-3 p-3 sm:p-4 bg-primary/5 border border-primary/20 rounded-xl">
+          <Clock className="w-4 h-4 sm:w-5 sm:h-5 text-primary flex-shrink-0 mt-0.5 sm:mt-0" />
           <div>
-            <p className="font-medium text-foreground">Support Hours</p>
-            <p className="text-sm text-muted-foreground">
-              Mon - Sat: 9:00 AM - 9:00 PM | Sunday: 10:00 AM - 6:00 PM
+            <p className="font-medium text-foreground text-sm sm:text-base">Support Hours</p>
+            <p className="text-xs sm:text-sm text-muted-foreground">
+              Mon - Sat: 9:00 AM - 9:00 PM | Sun: 10:00 AM - 6:00 PM
             </p>
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
           {/* FAQ Section */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-2 space-y-3 sm:space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-                <FileText className="w-5 h-5 text-accent" />
+              <h2 className="text-base sm:text-lg font-semibold text-foreground flex items-center gap-2">
+                <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-accent" />
                 Frequently Asked Questions
               </h2>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2 sm:space-y-3">
               {faqs.map((faq, index) => (
                 <div
                   key={index}
@@ -183,17 +182,17 @@ export default function Support() {
                 >
                   <button
                     onClick={() => setExpandedFaq(expandedFaq === index ? null : index)}
-                    className="w-full flex items-center justify-between p-4 text-left hover:bg-muted/30 transition-colors"
+                    className="w-full flex items-center justify-between p-3 sm:p-4 text-left hover:bg-muted/30 transition-colors"
                   >
-                    <span className="font-medium text-foreground pr-4">{faq.question}</span>
+                    <span className="font-medium text-foreground text-sm sm:text-base pr-3 sm:pr-4">{faq.question}</span>
                     {expandedFaq === index ? (
-                      <ChevronUp className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+                      <ChevronUp className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground flex-shrink-0" />
                     ) : (
-                      <ChevronDown className="w-5 h-5 text-muted-foreground flex-shrink-0" />
+                      <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground flex-shrink-0" />
                     )}
                   </button>
                   {expandedFaq === index && (
-                    <div className="px-4 pb-4 text-muted-foreground text-sm border-t border-border pt-3">
+                    <div className="px-3 sm:px-4 pb-3 sm:pb-4 text-muted-foreground text-xs sm:text-sm border-t border-border pt-3">
                       {faq.answer}
                     </div>
                   )}
@@ -203,93 +202,93 @@ export default function Support() {
           </div>
 
           {/* Sidebar - Raise Ticket & Recent Tickets */}
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             {/* Raise Ticket Card */}
-            <div className="bg-gradient-to-br from-accent to-accent/80 rounded-xl p-5 text-accent-foreground">
+            <div className="bg-gradient-to-br from-accent to-accent/80 rounded-xl p-4 sm:p-5 text-accent-foreground">
               <div className="flex items-center gap-3 mb-3">
-                <Headphones className="w-8 h-8" />
+                <Headphones className="w-6 h-6 sm:w-8 sm:h-8" />
                 <div>
-                  <h3 className="font-semibold">Need More Help?</h3>
-                  <p className="text-sm opacity-90">Raise a support ticket</p>
+                  <h3 className="font-semibold text-sm sm:text-base">Need More Help?</h3>
+                  <p className="text-xs sm:text-sm opacity-90">Raise a support ticket</p>
                 </div>
               </div>
-              <p className="text-sm opacity-80 mb-4">
+              <p className="text-xs sm:text-sm opacity-80 mb-3 sm:mb-4">
                 Our support team typically responds within 4-6 hours during business hours.
               </p>
               <Button
                 onClick={() => setShowTicketDialog(true)}
-                className="w-full bg-accent-foreground/20 hover:bg-accent-foreground/30 text-accent-foreground"
+                className="w-full h-9 sm:h-10 text-xs sm:text-sm bg-accent-foreground/20 hover:bg-accent-foreground/30 text-accent-foreground"
               >
-                <Send className="w-4 h-4 mr-2" />
+                <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-2" />
                 Raise Ticket
               </Button>
             </div>
 
             {/* Recent Tickets */}
-            <div className="bg-card rounded-xl border border-border p-4">
-              <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
+            <div className="bg-card rounded-xl border border-border p-3 sm:p-4">
+              <h3 className="font-semibold text-foreground text-sm sm:text-base mb-3 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 text-accent" />
                 Your Recent Tickets
               </h3>
               {recentTickets.length > 0 ? (
-                <div className="space-y-3">
+                <div className="space-y-2 sm:space-y-3">
                   {recentTickets.map((ticket) => (
                     <div
                       key={ticket.id}
-                      className="p-3 bg-muted/30 rounded-lg hover:bg-muted/50 transition-colors cursor-pointer"
+                      className="p-2.5 sm:p-3 bg-muted/30 rounded-lg hover:bg-muted/50 transition-colors cursor-pointer"
                     >
                       <div className="flex items-center justify-between mb-1">
-                        <span className="font-mono text-xs text-muted-foreground">
+                        <span className="font-mono text-[10px] sm:text-xs text-muted-foreground">
                           {ticket.id}
                         </span>
-                        <Badge variant={ticket.status === "open" ? "pending" : "success"}>
+                        <Badge variant={ticket.status === "open" ? "pending" : "success"} className="text-[10px] sm:text-xs">
                           {ticket.status === "open" ? "Open" : "Resolved"}
                         </Badge>
                       </div>
-                      <p className="text-sm font-medium text-foreground truncate">
+                      <p className="text-xs sm:text-sm font-medium text-foreground truncate">
                         {ticket.subject}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-1">{ticket.date}</p>
+                      <p className="text-[10px] sm:text-xs text-muted-foreground mt-1">{ticket.date}</p>
                     </div>
                   ))}
-                  <Button variant="outline" size="sm" className="w-full">
+                  <Button variant="outline" size="sm" className="w-full h-8 sm:h-9 text-xs sm:text-sm">
                     View All Tickets
                     <ExternalLink className="w-3 h-3 ml-2" />
                   </Button>
                 </div>
               ) : (
-                <p className="text-sm text-muted-foreground">No recent tickets</p>
+                <p className="text-xs sm:text-sm text-muted-foreground">No recent tickets</p>
               )}
             </div>
 
             {/* Quick Links */}
-            <div className="bg-card rounded-xl border border-border p-4">
-              <h3 className="font-semibold text-foreground mb-3">Quick Links</h3>
+            <div className="bg-card rounded-xl border border-border p-3 sm:p-4">
+              <h3 className="font-semibold text-foreground text-sm sm:text-base mb-3">Quick Links</h3>
               <div className="space-y-2">
                 <a
                   href="#"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors"
+                  className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground hover:text-accent transition-colors"
                 >
                   <ExternalLink className="w-3 h-3" />
                   Commission Rate Card
                 </a>
                 <a
                   href="#"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors"
+                  className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground hover:text-accent transition-colors"
                 >
                   <ExternalLink className="w-3 h-3" />
                   Terms & Conditions
                 </a>
                 <a
                   href="#"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors"
+                  className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground hover:text-accent transition-colors"
                 >
                   <ExternalLink className="w-3 h-3" />
                   Refund Policy
                 </a>
                 <a
                   href="#"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors"
+                  className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground hover:text-accent transition-colors"
                 >
                   <ExternalLink className="w-3 h-3" />
                   Video Tutorials

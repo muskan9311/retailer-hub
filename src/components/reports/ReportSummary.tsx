@@ -24,22 +24,22 @@ export function ReportSummary({
     : 0;
 
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div className="bg-card rounded-xl border border-border p-4">
-        <p className="text-sm text-muted-foreground">Total Transactions</p>
-        <p className="text-2xl font-bold text-foreground">{totalTransactions}</p>
+    <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-4">
+      <div className="bg-card rounded-xl border border-border p-3 sm:p-4">
+        <p className="text-xs sm:text-sm text-muted-foreground">Total Transactions</p>
+        <p className="text-lg sm:text-2xl font-bold text-foreground">{totalTransactions}</p>
       </div>
-      <div className="bg-card rounded-xl border border-border p-4">
-        <p className="text-sm text-muted-foreground">Success Rate</p>
-        <p className="text-2xl font-bold text-success">{successRate}%</p>
+      <div className="bg-card rounded-xl border border-border p-3 sm:p-4">
+        <p className="text-xs sm:text-sm text-muted-foreground">Success Rate</p>
+        <p className="text-lg sm:text-2xl font-bold text-success">{successRate}%</p>
       </div>
-      <div className="bg-card rounded-xl border border-border p-4">
-        <p className="text-sm text-muted-foreground">Total Volume</p>
-        <p className="text-2xl font-bold text-foreground">{formatCurrency(totalVolume)}</p>
+      <div className="bg-card rounded-xl border border-border p-3 sm:p-4">
+        <p className="text-xs sm:text-sm text-muted-foreground">Total Volume</p>
+        <p className="text-lg sm:text-2xl font-bold text-foreground">{formatCurrency(totalVolume)}</p>
       </div>
-      <div className="bg-card rounded-xl border border-border p-4">
-        <p className="text-sm text-muted-foreground">Commission Earned</p>
-        <p className="text-2xl font-bold text-success">{formatCurrency(totalCommission)}</p>
+      <div className="bg-card rounded-xl border border-border p-3 sm:p-4">
+        <p className="text-xs sm:text-sm text-muted-foreground">Commission Earned</p>
+        <p className="text-lg sm:text-2xl font-bold text-success">{formatCurrency(totalCommission)}</p>
       </div>
     </div>
   );

@@ -17,9 +17,10 @@ const quickLinks = [
 
 export function QuickLinks() {
   return (
-    <section className="animate-fade-in">
-      <h2 className="text-lg font-semibold text-foreground mb-4">Quick Links</h2>
-      <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
+    <section className="animate-fade-in overflow-hidden">
+      <h2 className="text-base sm:text-lg font-semibold text-foreground mb-3 sm:mb-4">Quick Links</h2>
+      {/* Grid on mobile - 5 items in row */}
+      <div className="grid grid-cols-5 gap-1 sm:gap-3">
         {quickLinks.map((link) => (
           <ServiceCard
             key={link.path}

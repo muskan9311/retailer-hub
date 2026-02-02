@@ -24,47 +24,56 @@ export function ReportFilters({
   onStatusChange,
 }: ReportFiltersProps) {
   return (
-    <div className="bg-card rounded-xl border border-border p-4">
-      <div className="flex flex-col lg:flex-row gap-4">
+    <div className="bg-card rounded-xl border border-border p-3 sm:p-4">
+      <div className="flex flex-col gap-3 sm:gap-4">
         {/* Search */}
-        <div className="relative flex-1">
+        <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder="Search by Transaction ID or Customer..."
+            placeholder="Search by ID or Customer..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="pl-10"
+            className="pl-10 text-sm h-9 sm:h-10"
           />
         </div>
 
-        {/* Service Filter */}
-        <div className="flex gap-2 flex-wrap">
-          {serviceTypes.slice(0, 4).map((type) => (
-            <Button
-              key={type}
-              variant={selectedService === type ? "default" : "outline"}
-              size="sm"
-              onClick={() => onServiceChange(type)}
-              className={cn(selectedService === type && "bg-accent hover:bg-accent/90")}
-            >
-              {type}
-            </Button>
-          ))}
-        </div>
+        {/* Filters Row */}
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+          {/* Service Filter */}
+          <div className="flex gap-1.5 sm:gap-2 flex-wrap">
+            {serviceTypes.slice(0, 4).map((type) => (
+              <Button
+                key={type}
+                variant={selectedService === type ? "default" : "outline"}
+                size="sm"
+                onClick={() => onServiceChange(type)}
+                className={cn(
+                  "text-xs sm:text-sm h-7 sm:h-8 px-2 sm:px-3",
+                  selectedService === type && "bg-accent hover:bg-accent/90"
+                )}
+              >
+                {type === "Mobile Recharge" ? "Mobile" : type === "Money Transfer" ? "Transfer" : type === "Bill Payment" ? "Bills" : type}
+              </Button>
+            ))}
+          </div>
 
-        {/* Status Filter */}
-        <div className="flex gap-2">
-          {statusFilters.map((status) => (
-            <Button
-              key={status}
-              variant={selectedStatus === status ? "default" : "outline"}
-              size="sm"
-              onClick={() => onStatusChange(status)}
-              className={cn(selectedStatus === status && "bg-primary")}
-            >
-              {status}
-            </Button>
-          ))}
+          {/* Status Filter */}
+          <div className="flex gap-1.5 sm:gap-2">
+            {statusFilters.map((status) => (
+              <Button
+                key={status}
+                variant={selectedStatus === status ? "default" : "outline"}
+                size="sm"
+                onClick={() => onStatusChange(status)}
+                className={cn(
+                  "text-xs sm:text-sm h-7 sm:h-8 px-2 sm:px-3",
+                  selectedStatus === status && "bg-primary"
+                )}
+              >
+                {status}
+              </Button>
+            ))}
+          </div>
         </div>
       </div>
     </div>
